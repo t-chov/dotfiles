@@ -26,17 +26,27 @@ mkdir -p "${HOME}/.config/sheldon"
 
 # Claude Code project config
 if [ -d "${script_dir}/.claude" ]; then
-  for dir in commands agents skills; do
+  for dir in commands agents; do
     if [ -d "${script_dir}/.claude/${dir}" ]; then
       mkdir -p "${HOME}/.claude/${dir}"
       for file in "${script_dir}/.claude/${dir}"/*; do
         [ -f "${file}" ] || continue
-        local basename=$(basename "${file}")
-        [ ! -e "${HOME}/.claude/${dir}/${basename}" ] && \
-          ln -s "${file}" "${HOME}/.claude/${dir}/${basename}"
+        fname=$(basename "${file}")
+        [ ! -e "${HOME}/.claude/${dir}/${fname}" ] && \
+          ln -s "${file}" "${HOME}/.claude/${dir}/${fname}"
       done
     fi
   done
+  # skills are subdirectories containing SKILL.md, so link each skill directory
+  if [ -d "${script_dir}/.claude/skills" ]; then
+    mkdir -p "${HOME}/.claude/skills"
+    for skill_dir in "${script_dir}/.claude/skills"/*/; do
+      [ -d "${skill_dir}" ] || continue
+      fname=$(basename "${skill_dir}")
+      [ ! -e "${HOME}/.claude/skills/${fname}" ] && \
+        ln -s "${skill_dir%/}" "${HOME}/.claude/skills/${fname}"
+    done
+  fi
 fi
 
 # Create local secret files if they don't exist
