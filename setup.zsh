@@ -42,9 +42,9 @@ if [ -d "${script_dir}/.claude" ]; then
     mkdir -p "${HOME}/.claude/skills"
     for skill_dir in "${script_dir}/.claude/skills"/*/; do
       [ -d "${skill_dir}" ] || continue
-      fname=$(basename "${skill_dir}")
-      [ ! -e "${HOME}/.claude/skills/${fname}" ] && \
-        ln -s "${skill_dir%/}" "${HOME}/.claude/skills/${fname}"
+      skill_name=$(basename "${skill_dir}")
+      [ ! -e "${HOME}/.claude/skills/${skill_name}" ] && \
+        ln -s "${skill_dir%/}" "${HOME}/.claude/skills/${skill_name}"
     done
   fi
 fi

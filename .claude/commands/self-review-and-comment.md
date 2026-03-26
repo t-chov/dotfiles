@@ -11,7 +11,7 @@ arguments:
 1. PR作成者の確認
    - `gh pr view $pr_number --json author --jq '.author.login'` と `gh api user --jq '.login'` を比較し、自分が作成した PR か確認する
    - 自分の PR でない場合は「このコマンドは自分が作成した PR のみを対象としています」と警告を出してコマンドを終了する
-2. `/self-review PR #$pr_number` を実行して、指定した PR をレビューする
+2. `/self-review pr $pr_number` を実行して、指定した PR をレビューする
    - 必要に応じてコードの修正を実施する
 3. 出力結果が英語であれば、日本語化する
 4. 日本語化したレビュー結果をコメントする

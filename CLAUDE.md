@@ -14,6 +14,7 @@ Run `setup.zsh` to bootstrap the environment. It:
 2. Links `sheldon/plugins.toml` into `~/.config/sheldon/`
 3. Symlinks `zprofile` to `~/.zprofile` and `zshrc` to `~/.zshrc`
 4. Symlinks `tmux.conf` to `~/.tmux.conf`
+5. Links `.claude/` agents, commands (per-file) and skills (per-directory) into `~/.claude/`
 
 After running:
 
@@ -39,6 +40,9 @@ sheldon lock   # download all plugins
 | `rc/dein_lazy.toml` | Filetype-lazy vim plugins (JS, Go, PHP, Vue, etc.) |
 | `syntax/php.vim` | PHP syntax file |
 | `dict/php.dict` | PHP dictionary for neocomplete |
+| `.claude/agents/` | Custom Claude Code review agents (reviewer, simplify-reviewer, codex-reviewer) |
+| `.claude/commands/` | Custom slash commands (self-review, self-review-and-comment) |
+| `.claude/skills/` | Custom skills (fix-review-comments) |
 
 ## Key Configurations
 
