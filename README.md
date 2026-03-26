@@ -11,6 +11,7 @@ Files for my developing environment.
 - starship
 - fnm
 - uv
+- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (optional)
 
 ## usage
 
@@ -95,6 +96,17 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
 インストール後、`uv python install <version>` で Python をインストールする。
+
+## Claude Code
+
+`.claude/` ディレクトリにプロジェクト共通の Claude Code 設定（カスタムエージェント・コマンド・スキル）を格納している。
+`setup.zsh` 実行時に `~/.claude/` 配下へシンボリックリンクされる。
+
+| ディレクトリ | 用途 |
+| --- | --- |
+| `.claude/agents/` | カスタムレビューエージェント定義 |
+| `.claude/commands/` | カスタムスラッシュコマンド |
+| `.claude/skills/` | カスタムスキル |
 
 ## machine-local / secret env vars
 

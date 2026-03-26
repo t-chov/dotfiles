@@ -24,6 +24,21 @@ mkdir -p "${HOME}/.config/sheldon"
 
 [ ! -f "${HOME}/.tmux.conf" ] && ln -s "${script_dir}/tmux.conf" "${HOME}/.tmux.conf"
 
+# Claude Code project config
+if [ -d "${script_dir}/.claude" ]; then
+  for dir in commands agents skills; do
+    if [ -d "${script_dir}/.claude/${dir}" ]; then
+      mkdir -p "${HOME}/.claude/${dir}"
+      for file in "${script_dir}/.claude/${dir}"/*; do
+        [ -f "${file}" ] || continue
+        local basename=$(basename "${file}")
+        [ ! -e "${HOME}/.claude/${dir}/${basename}" ] && \
+          ln -s "${file}" "${HOME}/.claude/${dir}/${basename}"
+      done
+    fi
+  done
+fi
+
 # Create local secret files if they don't exist
 [[ -f ~/.zprofile.local ]] || touch ~/.zprofile.local
 [[ -f ~/.zshrc.local ]] || touch ~/.zshrc.local
